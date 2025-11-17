@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://dc7v7wdgy1kc1"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_0uex2"]
+[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_kfp1t"]
+[ext_resource type="PackedScene" uid="uid://tb5ewevmk0n1" path="res://Scenes/UI.tscn" id="3_ryvgt"]
+[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="4_5rwmh"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Wall.tscn" id="5_spejn"]
+[ext_resource type="PackedScene" uid="uid://bnr7vvaqsdfa3" path="res://BoxChecker.tscn" id="6_o3y3f"]
+[ext_resource type="PackedScene" uid="uid://rvuushfwe5cm" path="res://box.tscn" id="7_gustw"]
+[ext_resource type="PackedScene" uid="uid://bwvtrcbqgosqn" path="res://PickUpWall.tscn" id="8_fyefx"]
+
+[node name="LevelX" type="Node2D"]
+script = ExtResource("1_0uex2")
+levelName = "Level 8"
+levelDetails = "Difficulty: 4"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_right = 2177.0
+offset_bottom = 1222.0
+texture = ExtResource("2_kfp1t")
+stretch_mode = 1
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_ryvgt")]
+
+[node name="Robot" parent="." instance=ExtResource("4_5rwmh")]
+position = Vector2(544, 352)
+
+[node name="Wall" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(416, 224)
+
+[node name="Wall6" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(416, 288)
+
+[node name="Wall2" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(480, 160)
+
+[node name="Wall5" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(416, 160)
+
+[node name="Wall4" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(672, 224)
+
+[node name="Wall8" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(672, 160)
+
+[node name="Wall7" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(672, 288)
+
+[node name="Wall3" parent="." instance=ExtResource("5_spejn")]
+position = Vector2(608, 160)
+
+[node name="BoxChecker" parent="." instance=ExtResource("6_o3y3f")]
+position = Vector2(480, 224)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker2" parent="." instance=ExtResource("6_o3y3f")]
+position = Vector2(608, 224)
+requirement = "Blue"
+color = Color(0, 0.03137255, 1, 1)
+
+[node name="Box" parent="." instance=ExtResource("7_gustw")]
+position = Vector2(544, 288)
+boxInformation = "Blue"
+color = Color(0, 0.03137255, 1, 1)
+
+[node name="Box2" parent="." instance=ExtResource("7_gustw")]
+position = Vector2(544, 160)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="PickUppableWall" parent="." instance=ExtResource("8_fyefx")]
+position = Vector2(480, 288)
+
+[node name="PickUppableWall3" parent="." instance=ExtResource("8_fyefx")]
+position = Vector2(608, 288)
+
+[node name="PickUppableWall2" parent="." instance=ExtResource("8_fyefx")]
+position = Vector2(544, 224)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(544, 288)
+scale = Vector2(-334.4374, -334.4374)
+zoom = Vector2(2, 2)

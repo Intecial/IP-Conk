@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://ypta7mtqc0s2"]
+
+[ext_resource type="Script" uid="uid://cim6m2fkgk1qv" path="res://Scripts/Compiler/CompilerRow.gd" id="1_gv167"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gv167"]
+bg_color = Color(0.2784314, 0.07450981, 0.5882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_urf5d"]
+bg_color = Color(0.69411767, 0.23137255, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqb8c"]
+bg_color = Color(0.69411767, 0.23137255, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gv167"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_urf5d"]
+
+[node name="CompilerRow" type="PanelContainer"]
+mouse_filter = 1
+script = ExtResource("1_gv167")
+oddStyleBox = SubResource("StyleBoxFlat_gv167")
+evenStyleBox = SubResource("StyleBoxFlat_urf5d")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_bqb8c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gv167")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/PanelContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/PanelContainer2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[b]01"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_urf5d")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2

@@ -1,0 +1,166 @@
+[gd_scene load_steps=21 format=3 uid="uid://bdob2f58aburv"]
+
+[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="1_6a67u"]
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_8qhcr"]
+[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="3_2yhfn"]
+[ext_resource type="Texture2D" uid="uid://dt8271q43yfon" path="res://PlayButton.png" id="3_4ubt0"]
+[ext_resource type="Script" uid="uid://dyb6efj4jdqnx" path="res://ScriptRunnerTemp.gd" id="3_8qhcr"]
+[ext_resource type="PackedScene" uid="uid://dsnosdatu4rpe" path="res://Scenes/CompilerUI.tscn" id="4_4ubt0"]
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="5_vec78"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://RobotChecker.tscn" id="6_b8o43"]
+[ext_resource type="PackedScene" uid="uid://bwvtrcbqgosqn" path="res://PickUpWall.tscn" id="6_bss6p"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="6_w3ytd"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Wall.tscn" id="7_lj1eb"]
+[ext_resource type="Resource" uid="uid://c5shcvvv0bqfa" path="res://Resources/Commands/RotateCW.tres" id="7_pe2wo"]
+[ext_resource type="Resource" uid="uid://dl5a3nl434nr3" path="res://Resources/Commands/RotateCCW.tres" id="8_ptash"]
+[ext_resource type="Resource" uid="uid://bog2s6hpltrt5" path="res://Resources/Commands/PickUp.tres" id="9_c51vj"]
+[ext_resource type="Resource" uid="uid://cib0tuguk8x5d" path="res://Resources/Commands/DropOff.tres" id="10_4jnmd"]
+[ext_resource type="Resource" uid="uid://cohewr5umc31g" path="res://Resources/Commands/Flip.tres" id="11_qvggr"]
+[ext_resource type="PackedScene" uid="uid://fb4wwjymp06y" path="res://CompletionPanel.tscn" id="12_hpxuh"]
+[ext_resource type="PackedScene" uid="uid://b2hxfvbfqiug0" path="res://FailedPanel.tscn" id="13_q82oh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dewlx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qhcr"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Level10" type="Node2D"]
+script = ExtResource("1_8qhcr")
+levelName = "Level 10"
+levelDetails = "Difficulty: 5"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_right = 2177.0
+offset_bottom = 1222.0
+texture = ExtResource("1_6a67u")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -145.0
+offset_right = 160.0
+offset_bottom = -1.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dewlx")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8qhcr")
+
+[node name="Button" type="TextureButton" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_4ubt0")
+stretch_mode = 0
+script = ExtResource("3_8qhcr")
+metadata/_edit_use_anchors_ = true
+
+[node name="Compiler" parent="CanvasLayer" instance=ExtResource("4_4ubt0")]
+visible = false
+availableCommands = Array[ExtResource("5_vec78")]([ExtResource("6_w3ytd"), ExtResource("7_pe2wo"), ExtResource("8_ptash"), ExtResource("9_c51vj"), ExtResource("10_4jnmd"), ExtResource("11_qvggr")])
+
+[node name="CompletionPanel" parent="CanvasLayer" instance=ExtResource("12_hpxuh")]
+
+[node name="FailedPanel" parent="CanvasLayer" instance=ExtResource("13_q82oh")]
+
+[node name="Robot" parent="." instance=ExtResource("3_2yhfn")]
+position = Vector2(544, 352)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(736, 352)
+scale = Vector2(-334.4374, -334.4374)
+zoom = Vector2(2, 2)
+
+[node name="PickUppableWall" parent="." instance=ExtResource("6_bss6p")]
+position = Vector2(608, 352)
+
+[node name="PickUppableWall2" parent="." instance=ExtResource("6_bss6p")]
+position = Vector2(736, 352)
+
+[node name="PickUppableWall4" parent="." instance=ExtResource("6_bss6p")]
+position = Vector2(800, 352)
+
+[node name="PickUppableWall5" parent="." instance=ExtResource("6_bss6p")]
+position = Vector2(864, 352)
+
+[node name="PickUppableWall3" parent="." instance=ExtResource("6_bss6p")]
+position = Vector2(672, 352)
+
+[node name="Wall9" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(480, 352)
+
+[node name="Wall15" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(480, 288)
+
+[node name="Wall10" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(544, 288)
+
+[node name="Wall16" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(608, 288)
+
+[node name="Wall17" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(672, 288)
+
+[node name="Wall18" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(736, 288)
+
+[node name="Wall19" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(800, 288)
+
+[node name="Wall20" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(864, 288)
+
+[node name="Wall11" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(672, 416)
+
+[node name="Wall21" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(736, 416)
+
+[node name="Wall22" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(800, 416)
+
+[node name="Wall23" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(864, 416)
+
+[node name="Wall24" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(928, 416)
+
+[node name="Wall25" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(992, 416)
+
+[node name="Wall26" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(992, 352)
+
+[node name="Wall27" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(992, 288)
+
+[node name="Wall28" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(928, 288)
+
+[node name="Wall12" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(608, 416)
+
+[node name="Wall13" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(544, 416)
+
+[node name="Wall14" parent="." instance=ExtResource("7_lj1eb")]
+position = Vector2(480, 416)
+
+[node name="RobotChecker" parent="." instance=ExtResource("6_b8o43")]
+position = Vector2(928, 352)
+
+[connection signal="button_down" from="CanvasLayer/Control/MarginContainer/Button" to="CanvasLayer/Control/MarginContainer/Button" method="_on_button_down"]

@@ -1,0 +1,218 @@
+[gd_scene load_steps=14 format=3 uid="uid://dsnosdatu4rpe"]
+
+[ext_resource type="Script" uid="uid://dnly8a343mj6e" path="res://Scripts/Compiler/CompilerController.gd" id="1_il1w7"]
+[ext_resource type="Script" uid="uid://ksr3kie1in4f" path="res://Scripts/Compiler/CodeBox.gd" id="1_wm8ob"]
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="2_qkufh"]
+[ext_resource type="Script" uid="uid://cuft0tufg21ll" path="res://Scripts/Compiler/RemoveCodeBox.gd" id="3_7qw4o"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="3_dtl4o"]
+[ext_resource type="PackedScene" uid="uid://ypta7mtqc0s2" path="res://Scenes/CompilerRow.tscn" id="3_gghfb"]
+[ext_resource type="Resource" uid="uid://c5shcvvv0bqfa" path="res://Resources/Commands/RotateCW.tres" id="4_ldv67"]
+[ext_resource type="Resource" uid="uid://dl5a3nl434nr3" path="res://Resources/Commands/RotateCCW.tres" id="5_xup0p"]
+[ext_resource type="Resource" uid="uid://bog2s6hpltrt5" path="res://Resources/Commands/PickUp.tres" id="6_kvgdm"]
+[ext_resource type="Resource" uid="uid://cib0tuguk8x5d" path="res://Resources/Commands/DropOff.tres" id="7_fawev"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr4hg"]
+bg_color = Color(0.03529412, 0, 0.2509804, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gghfb"]
+bg_color = Color(0.2784314, 0.07450981, 0.5882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkufh"]
+bg_color = Color(0.2784314, 0.07450981, 0.5882353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[node name="Compiler" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_il1w7")
+availableCommands = Array[ExtResource("2_qkufh")]([ExtResource("3_dtl4o"), ExtResource("4_ldv67"), ExtResource("5_xup0p"), ExtResource("6_kvgdm"), ExtResource("7_fawev")])
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kr4hg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PanelContainer2" type="PanelContainer" parent="Panel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gghfb")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="CommandBox" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("1_wm8ob")
+
+[node name="CompilerRow" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow2" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow3" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow4" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow5" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow6" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow7" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow8" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow9" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow10" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow11" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow12" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow13" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow14" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow15" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow16" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow17" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow18" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow19" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow20" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow21" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="CompilerRow22" parent="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" instance=ExtResource("3_gghfb")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Panel/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gghfb")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer/MarginContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_7qw4o")
+
+[node name="PanelContainer3" type="PanelContainer" parent="Panel/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer3"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="Play" type="Button" parent="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="Close" type="Button" parent="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_qkufh")
+text = "Save"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+fit_content = true
+
+[connection signal="removeCommandAt" from="Panel/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/GridContainer" to="Panel/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/CommandBox" method="_on_grid_container_remove_command_at"]
+[connection signal="button_down" from="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer/Play" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="Panel/MarginContainer/HBoxContainer/PanelContainer3/VBoxContainer/Close" to="." method="closeView"]

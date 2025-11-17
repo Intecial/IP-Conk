@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CommandResource" load_steps=2 format=3 uid="uid://c5shcvvv0bqfa"]
+
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="1_8rfuo"]
+
+[resource]
+script = ExtResource("1_8rfuo")
+name = "RotateCW"
+details = "RotateCW: Rotate the robot [b]Clockwise[/b]"
+metadata/_custom_type_script = "uid://7lk5rwte1oq3"

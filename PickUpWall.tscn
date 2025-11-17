@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwvtrcbqgosqn"]
+
+[ext_resource type="Texture2D" uid="uid://cvff86lbkqmb7" path="res://Walls.png" id="1_1cbyi"]
+[ext_resource type="Script" uid="uid://bryf1ecbv6t36" path="res://PickUpObj.gd" id="1_wlod3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rytl6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlod3"]
+atlas = ExtResource("1_1cbyi")
+region = Rect2(0, 0, 64, 64)
+
+[node name="PickUppableWall" type="Area2D" node_paths=PackedStringArray("collisionShape") groups=["PickUpObject"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_wlod3")
+collisionShape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rytl6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["PickUpObject"]]
+texture = SubResource("AtlasTexture_wlod3")

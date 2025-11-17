@@ -1,0 +1,150 @@
+[gd_scene load_steps=19 format=3 uid="uid://dg0h40xpv3bsn"]
+
+[ext_resource type="Script" uid="uid://cryvkd6c038gg" path="res://CameraMovementControl.gd" id="2_ardn0"]
+[ext_resource type="Script" uid="uid://dfvsun753t6i7" path="res://LevelTreeGenerator.gd" id="3_q3t17"]
+[ext_resource type="PackedScene" uid="uid://bqrvykv5hqtox" path="res://Level1.tscn" id="4_gyrbw"]
+[ext_resource type="PackedScene" uid="uid://ch0pm4fqtu7ug" path="res://Level2.tscn" id="5_tvwvf"]
+[ext_resource type="PackedScene" uid="uid://ptuwia5prpev" path="res://Level4.tscn" id="6_b3bbf"]
+[ext_resource type="PackedScene" uid="uid://b80dxugcf5i44" path="res://LevelDetailPanel.tscn" id="6_gyrbw"]
+[ext_resource type="PackedScene" uid="uid://bs8ub1m0yyeu6" path="res://Level3.tscn" id="6_w5tpn"]
+[ext_resource type="PackedScene" uid="uid://i0drwim68v4m" path="res://Level5.tscn" id="7_41uxa"]
+[ext_resource type="Texture2D" uid="uid://ch01xvld7shx5" path="res://WASD.png" id="7_tvwvf"]
+[ext_resource type="PackedScene" uid="uid://bed18x84f8cxu" path="res://Level6.tscn" id="8_hvlej"]
+[ext_resource type="Texture2D" uid="uid://tul48m3j1vcx" path="res://LevelNodeSprite.png" id="8_w5tpn"]
+[ext_resource type="PackedScene" uid="uid://c7013g7sjapnw" path="res://Level7.tscn" id="9_il1aw"]
+[ext_resource type="PackedScene" uid="uid://dc7v7wdgy1kc1" path="res://Level8.tscn" id="10_7o85a"]
+[ext_resource type="PackedScene" uid="uid://cobqma2oack18" path="res://Level9.tscn" id="11_gc2n2"]
+[ext_resource type="PackedScene" uid="uid://bdob2f58aburv" path="res://Level10.tscn" id="12_b7xen"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5tpn"]
+bg_color = Color(0.2784314, 0.07450981, 0.5882353, 1)
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b3bbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tvwvf"]
+
+[node name="LevelSelect" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_ardn0")
+cameraMoveSpeed = 400.0
+
+[node name="LevelTreeGenerator" type="Node2D" parent="." node_paths=PackedStringArray("levelDetails")]
+script = ExtResource("3_q3t17")
+levels = Array[PackedScene]([ExtResource("4_gyrbw"), ExtResource("5_tvwvf"), ExtResource("6_w5tpn"), ExtResource("6_b3bbf"), ExtResource("6_b3bbf"), ExtResource("7_41uxa"), ExtResource("8_hvlej"), ExtResource("9_il1aw"), ExtResource("10_7o85a"), ExtResource("11_gc2n2"), ExtResource("12_b7xen")])
+levelDetails = NodePath("../CanvasLayer/LevelDetails")
+lineColor = Color(1, 0.8, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="LevelDetails" parent="CanvasLayer" instance=ExtResource("6_gyrbw")]
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_right = 376.0
+grow_vertical = 0
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WASDTutes" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w5tpn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b3bbf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("7_tvwvf")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tvwvf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/WASDTutes/MarginContainer/HBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[b]To Move Around"
+fit_content = true
+autowrap_mode = 0
+
+[node name="LevelClickTutes" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w5tpn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b3bbf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("8_w5tpn")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tvwvf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/LevelClickTutes/MarginContainer/HBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[b]Click to select level"
+fit_content = true
+autowrap_mode = 0

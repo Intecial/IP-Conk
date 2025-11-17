@@ -1,0 +1,133 @@
+[gd_scene load_steps=18 format=3 uid="uid://ch0pm4fqtu7ug"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_00xh1"]
+[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_6x3wt"]
+[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="2_wwdpc"]
+[ext_resource type="Texture2D" uid="uid://dt8271q43yfon" path="res://PlayButton.png" id="3_00xh1"]
+[ext_resource type="Script" uid="uid://dyb6efj4jdqnx" path="res://ScriptRunnerTemp.gd" id="4_46pvi"]
+[ext_resource type="PackedScene" uid="uid://dsnosdatu4rpe" path="res://Scenes/CompilerUI.tscn" id="5_fvkd4"]
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="6_fvkd4"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="7_pj4lr"]
+[ext_resource type="Resource" uid="uid://c5shcvvv0bqfa" path="res://Resources/Commands/RotateCW.tres" id="8_8tfmj"]
+[ext_resource type="Resource" uid="uid://dl5a3nl434nr3" path="res://Resources/Commands/RotateCCW.tres" id="9_pj4lr"]
+[ext_resource type="PackedScene" uid="uid://fb4wwjymp06y" path="res://CompletionPanel.tscn" id="10_pj4lr"]
+[ext_resource type="PackedScene" uid="uid://b2hxfvbfqiug0" path="res://FailedPanel.tscn" id="11_00xh1"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://RobotChecker.tscn" id="13_pj4lr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dn5ey"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmyl5"]
+bg_color = Color(0.03529412, 0, 0.2509804, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dewlx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tfmj"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_00xh1")
+levelName = "Level 2"
+levelDetails = "Difficulty: 1"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_right = 2177.0
+offset_bottom = 1222.0
+texture = ExtResource("2_6x3wt")
+stretch_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -431.0
+offset_top = -189.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dn5ey")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/PanelContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Panel" type="Panel" parent="CanvasLayer/PanelContainer2/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lmyl5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer2/MarginContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer2/MarginContainer2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+bbcode_enabled = true
+text = "[center][b]Move and Rotate the Robot to the Box 
+
+Click on the Robot to access its Terminal"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Control" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -144.0
+offset_right = 160.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dewlx")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8tfmj")
+
+[node name="Button" type="TextureButton" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_00xh1")
+stretch_mode = 0
+script = ExtResource("4_46pvi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Compiler" parent="CanvasLayer" instance=ExtResource("5_fvkd4")]
+visible = false
+availableCommands = Array[ExtResource("6_fvkd4")]([ExtResource("7_pj4lr"), ExtResource("8_8tfmj"), ExtResource("9_pj4lr")])
+
+[node name="CompletionPanel" parent="CanvasLayer" instance=ExtResource("10_pj4lr")]
+
+[node name="FailedPanel" parent="CanvasLayer" instance=ExtResource("11_00xh1")]
+
+[node name="Robot" parent="." instance=ExtResource("2_wwdpc")]
+position = Vector2(416, 352)
+
+[node name="RobotChecker" parent="." instance=ExtResource("13_pj4lr")]
+position = Vector2(544, 224)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(544, 288)
+scale = Vector2(-334.4374, -334.4374)
+zoom = Vector2(2, 2)
+
+[connection signal="levelComplete" from="." to="CanvasLayer/CompletionPanel" method="onLevelComplete"]
+[connection signal="levelFailed" from="." to="CanvasLayer/FailedPanel" method="onLevelFailed"]
+[connection signal="button_down" from="CanvasLayer/Control/MarginContainer/Button" to="CanvasLayer/Control/MarginContainer/Button" method="_on_button_down"]

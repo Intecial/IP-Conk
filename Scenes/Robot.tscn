@@ -1,0 +1,92 @@
+[gd_scene load_steps=14 format=3 uid="uid://dave4qee0g1wv"]
+
+[ext_resource type="Script" uid="uid://b6dpb603mwt7b" path="res://Scripts/Robot/Robot.gd" id="2_bjiqm"]
+[ext_resource type="Texture2D" uid="uid://dqt32as2v1xop" path="res://Robot.png" id="2_h3foj"]
+[ext_resource type="Script" uid="uid://dojvlxuxc7mpw" path="res://Scripts/Robot/RobotStateMachine.gd" id="3_mfgf5"]
+[ext_resource type="Script" uid="uid://cohsvuwoefgpm" path="res://Scripts/Robot/RotateCW.gd" id="5_mfgf5"]
+[ext_resource type="Script" uid="uid://dd53n6l5uugxr" path="res://Scripts/Robot/RotateCCW.gd" id="5_yxrqh"]
+[ext_resource type="Script" uid="uid://dhqnurc4nqvk6" path="res://Scripts/Robot/Static.gd" id="6_yxrqh"]
+[ext_resource type="Script" uid="uid://cgirb0vxbxky2" path="res://Scripts/Robot/Idle.gd" id="7_dmtm7"]
+[ext_resource type="Script" uid="uid://dbmhnulcwyaii" path="res://Scripts/Robot/Move.gd" id="8_dp54e"]
+[ext_resource type="Script" uid="uid://crq1irek3txte" path="res://Scripts/Robot/PickUp.gd" id="9_e5iyv"]
+[ext_resource type="Script" uid="uid://cg6dfxmhdwuqj" path="res://Scripts/Robot/DropOff.gd" id="10_odftb"]
+[ext_resource type="Script" uid="uid://dpx1h6d3jx1bu" path="res://Scripts/Robot/Complete.gd" id="12_1fre5"]
+[ext_resource type="Script" uid="uid://ii85jtoiu5i3" path="res://Scenes/Flip.gd" id="12_rdbgc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmtm7"]
+size = Vector2(58, 58)
+
+[node name="Robot" type="Area2D" node_paths=PackedStringArray("stateMachine") groups=["Robot"]]
+script = ExtResource("2_bjiqm")
+stateMachine = NodePath("RobotStateMachine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dmtm7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_h3foj")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, -75)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="MouseHandler" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="MouseHandler"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_dmtm7")
+
+[node name="BoxLocation" type="Node2D" parent="."]
+position = Vector2(-64, 0)
+
+[node name="DropLocation" type="Node2D" parent="."]
+position = Vector2(0, -64)
+
+[node name="RobotStateMachine" type="Node" parent="." node_paths=PackedStringArray("RobotParent", "initial_state")]
+script = ExtResource("3_mfgf5")
+RobotParent = NodePath("..")
+initial_state = NodePath("Idle")
+
+[node name="RotateCW" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("collision")]
+script = ExtResource("5_mfgf5")
+collision = NodePath("../../CollisionShape2D")
+
+[node name="RotateCCW" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("collision")]
+script = ExtResource("5_yxrqh")
+collision = NodePath("../../CollisionShape2D")
+
+[node name="Static" type="Node" parent="RobotStateMachine"]
+script = ExtResource("6_yxrqh")
+
+[node name="Timer" type="Timer" parent="RobotStateMachine/Static"]
+
+[node name="Idle" type="Node" parent="RobotStateMachine"]
+script = ExtResource("7_dmtm7")
+
+[node name="Move" type="Node" parent="RobotStateMachine"]
+script = ExtResource("8_dp54e")
+
+[node name="PickUp" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("raycast", "boxLocation")]
+script = ExtResource("9_e5iyv")
+raycast = NodePath("../../RayCast2D")
+boxLocation = NodePath("../../BoxLocation")
+
+[node name="DropOff" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("dropLocation", "boxLocation")]
+script = ExtResource("10_odftb")
+dropLocation = NodePath("../../DropLocation")
+boxLocation = NodePath("../../BoxLocation")
+
+[node name="Complete" type="Node" parent="RobotStateMachine"]
+script = ExtResource("12_1fre5")
+
+[node name="Flip" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("collision")]
+script = ExtResource("12_rdbgc")
+collision = NodePath("../../CollisionShape2D")
+
+[connection signal="area_entered" from="." to="RobotStateMachine/Move" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="." to="RobotStateMachine/Move" method="_on_area_2d_body_entered"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="input_event" from="MouseHandler" to="." method="_on_input_event"]

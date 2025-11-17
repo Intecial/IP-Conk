@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://tb5ewevmk0n1"]
+
+[ext_resource type="Script" uid="uid://dyb6efj4jdqnx" path="res://ScriptRunnerTemp.gd" id="1_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://dt8271q43yfon" path="res://PlayButton.png" id="1_qwshj"]
+[ext_resource type="PackedScene" uid="uid://dsnosdatu4rpe" path="res://Scenes/CompilerUI.tscn" id="2_dewlx"]
+[ext_resource type="PackedScene" uid="uid://fb4wwjymp06y" path="res://CompletionPanel.tscn" id="4_qwshj"]
+[ext_resource type="PackedScene" uid="uid://b2hxfvbfqiug0" path="res://FailedPanel.tscn" id="5_48q88"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dewlx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48q88"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="Control" type="PanelContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -145.0
+offset_right = 160.0
+offset_bottom = -1.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dewlx")
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="Control/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_48q88")
+
+[node name="Button" type="TextureButton" parent="Control/MarginContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("1_qwshj")
+stretch_mode = 0
+script = ExtResource("1_nxvpl")
+metadata/_edit_use_anchors_ = true
+
+[node name="Compiler" parent="." instance=ExtResource("2_dewlx")]
+visible = false
+
+[node name="CompletionPanel" parent="." instance=ExtResource("4_qwshj")]
+
+[node name="FailedPanel" parent="." instance=ExtResource("5_48q88")]
+
+[connection signal="button_down" from="Control/MarginContainer2/Button" to="Control/MarginContainer2/Button" method="_on_button_down"]

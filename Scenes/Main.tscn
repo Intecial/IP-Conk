@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://cq5ehvtvi6r00"]
+
+[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="2_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://tb5ewevmk0n1" path="res://Scenes/UI.tscn" id="3_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://rvuushfwe5cm" path="res://box.tscn" id="4_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://bnr7vvaqsdfa3" path="res://BoxChecker.tscn" id="5_pbw6q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgh2o"]
+size = Vector2(108.5, 378)
+
+[node name="Main" type="Node2D"]
+
+[node name="Area2D" parent="." instance=ExtResource("2_pbw6q")]
+position = Vector2(103, 224)
+
+[node name="Box" parent="." instance=ExtResource("4_rgh2o")]
+position = Vector2(365, 222)
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_rgh2o")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(843, 85)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-379, 101)
+shape = SubResource("RectangleShape2D_rgh2o")
+
+[node name="BoxChecker" parent="." instance=ExtResource("5_pbw6q")]
+position = Vector2(102, 474)

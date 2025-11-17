@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://rvuushfwe5cm"]
+
+[ext_resource type="Script" uid="uid://8ieujmpvbrj5" path="res://Box.gd" id="1_oq5cr"]
+[ext_resource type="Texture2D" uid="uid://dlj2iov6alpib" path="res://BoxPLain.png" id="2_oq5cr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3n43a"]
+size = Vector2(36.25, 35)
+
+[node name="Box" type="Area2D" node_paths=PackedStringArray("collisionShape") groups=["Box", "PickUpObject"]]
+scale = Vector2(0.8, 0.8)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_oq5cr")
+collisionShape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_3n43a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.9562433, 1.0675387, 0.32279703, 1)
+position = Vector2(2.5, 2.4999998)
+texture = ExtResource("2_oq5cr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
