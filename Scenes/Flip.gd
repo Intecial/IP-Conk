@@ -20,6 +20,7 @@ func Enter():
 	tween.finished.connect(tweenEnded)
 
 func tweenEnded():
+	print("Flip Tween Ended")
 	tween.finished.disconnect(tweenEnded)
 	Transition.emit(getStateName(), "Static")
 	

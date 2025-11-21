@@ -1,0 +1,134 @@
+[gd_scene load_steps=6 format=3 uid="uid://bolcwn2s00svl"]
+
+[ext_resource type="Script" uid="uid://rkb8e4wuntk" path="res://Scripts/IfCommand.gd" id="1_e0fm2"]
+[ext_resource type="Script" uid="uid://bxiaq7o7oppxr" path="res://Scripts/buttonIncrementor.gd" id="2_246rl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eic8s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubkt3"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eic8s"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.77, 0.528605, 0.0076999925, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="IfCommand" type="PanelContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -20.0
+offset_right = 71.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_eic8s")
+script = ExtResource("1_e0fm2")
+
+[node name="NinePatchRect" type="Panel" parent="."]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubkt3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.03529412, 0, 0.2509804, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "If =="
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+script = ExtResource("2_246rl")
+
+[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_eic8s")
+text = "<"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.03529412, 0, 0.2509804, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "9"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_eic8s")
+text = ">"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.03529412, 0, 0.2509804, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "Then
+"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+script = ExtResource("2_246rl")
+
+[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_eic8s")
+text = "<"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.03529412, 0, 0.2509804, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "9"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_eic8s")
+text = ">"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/HBoxContainer/Button2" to="MarginContainer/HBoxContainer/HBoxContainer" method="decreaseNumber"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/HBoxContainer/Button" to="MarginContainer/HBoxContainer/HBoxContainer" method="increaseNumber"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/HBoxContainer2/Button2" to="MarginContainer/HBoxContainer/HBoxContainer2" method="decreaseNumber"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/HBoxContainer2/Button" to="MarginContainer/HBoxContainer/HBoxContainer2" method="increaseNumber"]

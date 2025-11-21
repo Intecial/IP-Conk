@@ -19,6 +19,7 @@ func Enter():
 	tween.finished.connect(tweenEnded)
 
 func tweenEnded():
+	print("RotateCCW Tween Ended")
 	tween.finished.disconnect(tweenEnded)
 	Transition.emit(getStateName(), "Static")
 	

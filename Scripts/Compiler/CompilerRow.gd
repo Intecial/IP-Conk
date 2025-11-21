@@ -9,7 +9,7 @@ var order: int = 0
 @onready var panel : Panel = $Panel
 @onready var orderLabel : RichTextLabel = $HBoxContainer/PanelContainer2/MarginContainer/RichTextLabel
 @onready var commandNodeBox: MarginContainer = $HBoxContainer/PanelContainer/MarginContainer
-
+@onready var activeRowImg: TextureRect = $HBoxContainer/TextureRect
 var commandPackedScene : PackedScene = preload("res://Scenes/command.tscn")
 func initialize():
 	var isEven = order % 2 == 0
@@ -21,6 +21,12 @@ func initialize():
 		orderLabel.text = "[b]" +str(0) + str(order)
 	else:
 		orderLabel.text = "[b]" + str(order)
+
+func setActiveRow():
+	activeRowImg.visible = true
+
+func setInactiveRow():
+	activeRowImg.visible = false
 
 func reparentNodeToMe(commandNode: Control):
 	commandNode.reparent(commandNodeBox)

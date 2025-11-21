@@ -13,6 +13,11 @@ func getStateName():
 func Enter():
 	timer.start(1)
 
+func Exit():
+	timer.stop()
+
 func nextCommand():
+	print("How Many Times am I called?")
+	print("Static Running Next Command")
 	timer.stop()
 	RobotStateMachineRef.RobotParent.runNextCommand()

@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgsugmpgbj3kb"]
+
+[ext_resource type="Script" uid="uid://c50w3eqjwpxrj" path="res://Scripts/VariableBox.gd" id="1_tn8me"]
+[ext_resource type="Texture2D" uid="uid://dlj2iov6alpib" path="res://BoxPLain.png" id="2_6aajc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3n43a"]
+size = Vector2(36.25, 35)
+
+[node name="VariableBox" type="Area2D" node_paths=PackedStringArray("collisionShape") groups=["Box", "PickUpObject", "VarBox"]]
+scale = Vector2(0.8, 0.8)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tn8me")
+collisionShape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_3n43a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.9562433, 1.0675387, 0.32279703, 1)
+position = Vector2(2.5, 2.4999998)
+texture = ExtResource("2_6aajc")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(32, 32)
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "[center]99"
+fit_content = true
+autowrap_mode = 0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]

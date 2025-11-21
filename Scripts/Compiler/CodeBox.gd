@@ -12,7 +12,7 @@ func _ready():
 func initializeRows():
 	var iteration = 0
 	for i in get_children():
-		i.order = iteration
+		i.order = iteration + 1
 		iteration += 1
 		i.initialize()
 
@@ -20,17 +20,27 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	if data in getAllCommand():
 		return false
 	return data is Command
-	
+
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	var commandScene = commandPackedScene.instantiate()
-	var command : Command = data as Command
-	var newCommand : Command = commandScene as Command
-	newCommand.command = command.command
-	newCommand.order = len(commandArray)
-	add_child(commandScene)
-	commandScene.initialize()
+	_createCommand(data as Command)
+
+func _createCommand(originalCommand: Command):
+	var dupedCommandScene = commandPackedScene.instantiate()
+	var dupedCommand : Command = dupedCommandScene as Command
+	
+	add_child(dupedCommandScene)
+	dupedCommand.numberCounter.number = originalCommand.numberCounter.number
+	dupedCommand.ifElseCounter.number = originalCommand.ifElseCounter.number
+	
+	dupedCommand.commandResource = originalCommand.commandResource
+	dupedCommand.initialize()
+	
+	_reparentCommand(dupedCommandScene)
+	commandArray.append(dupedCommand)
+
+func _reparentCommand(commandScene: Control):
 	(childrenArr[len(commandArray)] as CompilerRow).reparentNodeToMe(commandScene)
-	commandArray.append(newCommand)
+	return
 
 func _on_grid_container_remove_command_at(order: int) -> void:
 	for command in commandArray:
@@ -52,20 +62,22 @@ func clearChildren():
 		compilerChild.clearCommand()
 	commandArray = []
 
-func arrayStringToCommand(arrayString : Array[String]):
-	for string in arrayString:
-		var commandScene = commandPackedScene.instantiate()
-		var command = commandScene as Command
-		command.command = string
-		command.order = len(commandArray)
-		add_child(commandScene)
-		(childrenArr[len(commandArray)] as CompilerRow).reparentNodeToMe(commandScene)
-		commandArray.append(command)
+func robotToCompiler(robotCommandArray: Array[Command]):
+	for command in robotCommandArray:
+		_createCommand(command)
+
+func setActiveChild(iteration: int):
+	deactivateAllRow()
+	(get_children()[iteration] as CompilerRow).setActiveRow()
+
+func deactivateAllRow():
+	for child in get_children():
+		(child as CompilerRow).setInactiveRow() 
 
 func getAllCommand():
-	var commandArr : Array = []
+	var commandArr : Array[Command] = []
 	for i in get_children():
 		var compilerRow : CompilerRow = i as CompilerRow
-		if compilerRow.commandNodeBox.get_child(0):
+		if compilerRow.commandNodeBox.get_child_count() > 0 and compilerRow.commandNodeBox.get_child(0):
 			commandArr.append(compilerRow.commandNodeBox.get_child(0))
 	return commandArr

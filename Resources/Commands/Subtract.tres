@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CommandResource" load_steps=2 format=3 uid="uid://dqixrqlu537aw"]
+
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="1_i6eg2"]
+
+[resource]
+script = ExtResource("1_i6eg2")
+name = "Subtract"
+details = "Subtract to VarBox"
+useCounter = true
+metadata/_custom_type_script = "uid://7lk5rwte1oq3"

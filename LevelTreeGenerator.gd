@@ -23,7 +23,7 @@ func generateNodes():
 	line.default_color = lineColor
 	#line.global_position = self.global_position
 	add_child(line)
-	var sixCounter: int = 0
+	
 	for level in levels:
 			
 		var levelNodeS = levelNodePS.instantiate()
@@ -31,7 +31,7 @@ func generateNodes():
 		levelNode.levelScene = level
 		add_child(levelNodeS)
 		var nodePos : Vector2 = Vector2.ZERO
-		nodePos = Vector2(getXCoords(i),getYCoords(i))
+		nodePos = Vector2(getXCoords(i),getYCoords())
 		levelNodeS.global_position = nodePos
 		line.add_point(nodePos - global_position)
 		levelNode.levelClicked.connect(onLevelClick)
@@ -42,13 +42,9 @@ func generateNodes():
 func getXCoords(i):
 	return global_position.x + i * (gapBetweenNode + nodeSizeX)
 
-func getYCoords(i): 
+func getYCoords(): 
 	return global_position.y
-	#if isReversed:
-		#return ( i * (gapBetweenNode + nodeSizeY)) - global_position.y 
-	#else:
-		#return ( i * (gapBetweenNode + nodeSizeY)) + global_position.y / 2
-
+	
 func onLevelClick(levelNode: LevelNode):
 	levelDetails.initializeDetails(levelNode)
 	pass

@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://ypta7mtqc0s2"]
+[gd_scene load_steps=8 format=3 uid="uid://ypta7mtqc0s2"]
 
 [ext_resource type="Script" uid="uid://cim6m2fkgk1qv" path="res://Scripts/Compiler/CompilerRow.gd" id="1_gv167"]
+[ext_resource type="Texture2D" uid="uid://c5a7labhwo6s4" path="res://icon.svg" id="2_urf5d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gv167"]
 bg_color = Color(0.2784314, 0.07450981, 0.5882353, 1)
@@ -28,6 +29,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_bqb8c")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_urf5d")
+expand_mode = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer"]
 layout_mode = 2

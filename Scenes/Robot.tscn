@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dave4qee0g1wv"]
+[gd_scene load_steps=18 format=3 uid="uid://dave4qee0g1wv"]
 
 [ext_resource type="Script" uid="uid://b6dpb603mwt7b" path="res://Scripts/Robot/Robot.gd" id="2_bjiqm"]
 [ext_resource type="Texture2D" uid="uid://dqt32as2v1xop" path="res://Robot.png" id="2_h3foj"]
@@ -12,6 +12,10 @@
 [ext_resource type="Script" uid="uid://cg6dfxmhdwuqj" path="res://Scripts/Robot/DropOff.gd" id="10_odftb"]
 [ext_resource type="Script" uid="uid://dpx1h6d3jx1bu" path="res://Scripts/Robot/Complete.gd" id="12_1fre5"]
 [ext_resource type="Script" uid="uid://ii85jtoiu5i3" path="res://Scenes/Flip.gd" id="12_rdbgc"]
+[ext_resource type="Script" uid="uid://brxyihurj5cqk" path="res://Scenes/GoTo.gd" id="13_rdbgc"]
+[ext_resource type="Script" uid="uid://byn1x7het0olo" path="res://Scripts/Robot/If.gd" id="14_46hl2"]
+[ext_resource type="Script" uid="uid://edd0q8cjq32e" path="res://Scripts/Robot/Subtract.gd" id="15_mjjp0"]
+[ext_resource type="Script" uid="uid://max4kqq4q4s4" path="res://Scripts/Add.gd" id="16_su3qu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmtm7"]
 size = Vector2(58, 58)
@@ -62,6 +66,7 @@ collision = NodePath("../../CollisionShape2D")
 script = ExtResource("6_yxrqh")
 
 [node name="Timer" type="Timer" parent="RobotStateMachine/Static"]
+one_shot = true
 
 [node name="Idle" type="Node" parent="RobotStateMachine"]
 script = ExtResource("7_dmtm7")
@@ -74,10 +79,11 @@ script = ExtResource("9_e5iyv")
 raycast = NodePath("../../RayCast2D")
 boxLocation = NodePath("../../BoxLocation")
 
-[node name="DropOff" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("dropLocation", "boxLocation")]
+[node name="DropOff" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("dropLocation", "boxLocation", "raycast")]
 script = ExtResource("10_odftb")
 dropLocation = NodePath("../../DropLocation")
 boxLocation = NodePath("../../BoxLocation")
+raycast = NodePath("../../RayCast2D")
 
 [node name="Complete" type="Node" parent="RobotStateMachine"]
 script = ExtResource("12_1fre5")
@@ -85,6 +91,21 @@ script = ExtResource("12_1fre5")
 [node name="Flip" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("collision")]
 script = ExtResource("12_rdbgc")
 collision = NodePath("../../CollisionShape2D")
+
+[node name="GoTo" type="Node" parent="RobotStateMachine"]
+script = ExtResource("13_rdbgc")
+
+[node name="If" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("heldNode")]
+script = ExtResource("14_46hl2")
+heldNode = NodePath("../../BoxLocation")
+
+[node name="Subtract" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("heldNode")]
+script = ExtResource("15_mjjp0")
+heldNode = NodePath("../../BoxLocation")
+
+[node name="Add" type="Node" parent="RobotStateMachine" node_paths=PackedStringArray("heldNode")]
+script = ExtResource("16_su3qu")
+heldNode = NodePath("../../BoxLocation")
 
 [connection signal="area_entered" from="." to="RobotStateMachine/Move" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="." to="RobotStateMachine/Move" method="_on_area_2d_body_entered"]

@@ -25,6 +25,7 @@ func _physics_process(delta: float) -> void:
 		current_state.PhysicsUpdate(delta)
 
 func on_child_transitioned(state: String, new_state_name: String):
+	print(state.to_lower() + " " + new_state_name.to_lower())
 	if state.to_lower() != current_state.name.to_lower():
 		return
 	

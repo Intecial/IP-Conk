@@ -17,5 +17,6 @@ func Enter():
 		raycast.get_collider().reparent(boxLocation)
 
 func tweenEnded():
+	print("PickUp Tween Ended")
 	tween.finished.disconnect(tweenEnded)
 	Transition.emit(getStateName(), "Static")

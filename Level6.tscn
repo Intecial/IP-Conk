@@ -1,9 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://bed18x84f8cxu"]
+[gd_scene load_steps=5 format=3 uid="uid://bed18x84f8cxu"]
 
 [ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_h71c6"]
-[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_e2wip"]
-[ext_resource type="PackedScene" uid="uid://tb5ewevmk0n1" path="res://Scenes/UI.tscn" id="3_xc3pu"]
-[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="4_fwc4w"]
 [ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://RobotChecker.tscn" id="5_f5vu5"]
 [ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Wall.tscn" id="6_rm1bw"]
 [ext_resource type="PackedScene" uid="uid://bwvtrcbqgosqn" path="res://PickUpWall.tscn" id="7_rm1bw"]
@@ -13,24 +10,7 @@ script = ExtResource("1_h71c6")
 levelName = "Level 6"
 levelDetails = "Difficulty: 3"
 
-[node name="TextureRect" type="TextureRect" parent="."]
-z_index = -4096
-offset_right = 2177.0
-offset_bottom = 1222.0
-texture = ExtResource("2_e2wip")
-stretch_mode = 1
-
-[node name="CanvasLayer" parent="." instance=ExtResource("3_xc3pu")]
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(544, 288)
-scale = Vector2(-334.4374, -334.4374)
-zoom = Vector2(2, 2)
-
-[node name="Robot" parent="." instance=ExtResource("4_fwc4w")]
-position = Vector2(544, 416)
-
-[node name="RobotChecker" parent="." groups=["RobotChecker"] instance=ExtResource("5_f5vu5")]
+[node name="RobotChecker" parent="." instance=ExtResource("5_f5vu5")]
 position = Vector2(544, 224)
 
 [node name="Wall" parent="." instance=ExtResource("6_rm1bw")]
@@ -56,3 +36,6 @@ position = Vector2(608, 288)
 
 [node name="PickUppableWall" parent="." instance=ExtResource("7_rm1bw")]
 position = Vector2(544, 288)
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(544, 416)

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8shpp1mgnnej"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_xrcs2"]
+
+[node name="LevelX" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_xrcs2")
+robotSpawnPos = NodePath("RobotPos")
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(480, 224)

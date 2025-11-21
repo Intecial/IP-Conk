@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CommandResource" load_steps=2 format=3 uid="uid://b41wh2m4bgq77"]
+
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="1_jxylt"]
+
+[resource]
+script = ExtResource("1_jxylt")
+name = "GoTo"
+details = "GoTo a line X in the code"
+useCounter = true
+metadata/_custom_type_script = "uid://7lk5rwte1oq3"

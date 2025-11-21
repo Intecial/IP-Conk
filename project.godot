@@ -15,6 +15,10 @@ run/main_scene="uid://bypkd1na3pxaa"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Globals="*res://Scripts/Globals.gd"
+
 [display]
 
 window/size/viewport_width=1920
@@ -32,6 +36,8 @@ RobotChecker=""
 CompletePanel=""
 FailPanel=""
 PickUpObject=""
+LevelManager=""
+VarBox=""
 
 [input]
 

@@ -5,21 +5,27 @@ class_name Robot
 @export var stateMachine : RobotStateMachine
 
 signal toggleUI(robot: Robot)
+signal toggleTracker(robot: Robot)
+signal activeLine(line: int)
 signal commandComplete(robot: Robot)
 
-var commandArray : Array[String] = []
+var commandIArray: Array[Command] = []
 var iteration = 0
 var direction : Vector2 = Vector2.UP
+var currentCommand = null
 
 func runCommand():
+	toggleTracker.emit(self)
 	var currentState = stateMachine.current_state as RobotState
 	currentState.Transition.emit(currentState.getStateName(), "Static")
 	runNextCommand()
 
 func runNextCommand():
 	var currentState = stateMachine.current_state as RobotState
-	if iteration < len(commandArray):
-		currentState.Transition.emit(currentState.getStateName(), commandArray[iteration])
+	if iteration < len(commandIArray):
+		activeLine.emit(iteration)
+		currentCommand = commandIArray[iteration]
+		currentState.Transition.emit(currentState.getStateName(), commandIArray[iteration].command)
 		iteration += 1
 	else:
 		currentState.Transition.emit(currentState.getStateName(), "Complete")

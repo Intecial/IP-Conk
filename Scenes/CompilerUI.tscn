@@ -1,15 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://dsnosdatu4rpe"]
+[gd_scene load_steps=7 format=3 uid="uid://dsnosdatu4rpe"]
 
-[ext_resource type="Script" uid="uid://dnly8a343mj6e" path="res://Scripts/Compiler/CompilerController.gd" id="1_il1w7"]
 [ext_resource type="Script" uid="uid://ksr3kie1in4f" path="res://Scripts/Compiler/CodeBox.gd" id="1_wm8ob"]
-[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="2_qkufh"]
 [ext_resource type="Script" uid="uid://cuft0tufg21ll" path="res://Scripts/Compiler/RemoveCodeBox.gd" id="3_7qw4o"]
-[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="3_dtl4o"]
 [ext_resource type="PackedScene" uid="uid://ypta7mtqc0s2" path="res://Scenes/CompilerRow.tscn" id="3_gghfb"]
-[ext_resource type="Resource" uid="uid://c5shcvvv0bqfa" path="res://Resources/Commands/RotateCW.tres" id="4_ldv67"]
-[ext_resource type="Resource" uid="uid://dl5a3nl434nr3" path="res://Resources/Commands/RotateCCW.tres" id="5_xup0p"]
-[ext_resource type="Resource" uid="uid://bog2s6hpltrt5" path="res://Resources/Commands/PickUp.tres" id="6_kvgdm"]
-[ext_resource type="Resource" uid="uid://cib0tuguk8x5d" path="res://Resources/Commands/DropOff.tres" id="7_fawev"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr4hg"]
 bg_color = Color(0.03529412, 0, 0.2509804, 1)
@@ -42,8 +35,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_il1w7")
-availableCommands = Array[ExtResource("2_qkufh")]([ExtResource("3_dtl4o"), ExtResource("4_ldv67"), ExtResource("5_xup0p"), ExtResource("6_kvgdm"), ExtResource("7_fawev")])
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1

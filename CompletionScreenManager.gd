@@ -3,10 +3,10 @@ class_name CompletionPanel
 
 var levelSelect = preload("res://LevelSelect.tscn")
 @onready var stepLabel : RichTextLabel = $VBoxContainer/PanelContainer/VBoxContainer/RichTextLabel2
+var levelManager : LevelManager
 func _ready():
-	var firstNode = get_tree().root.get_child(0)
-	if firstNode is Level:
-		firstNode.levelComplete.connect(onLevelComplete)
+	levelManager = get_tree().get_first_node_in_group("LevelManager") as LevelManager
+	levelManager.levelComplete.connect(onLevelComplete)
 
 func onLevelComplete(steps: int) -> void:
 	self.visible = true

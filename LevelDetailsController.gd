@@ -4,6 +4,7 @@ class_name LevelDetailsController
 @onready var levelNameLabel: RichTextLabel = $MarginContainer/PanelContainer/VBoxContainer/MarginContainer/RichTextLabel
 @onready var levelDetailsLabel: RichTextLabel = $MarginContainer/PanelContainer/VBoxContainer/MarginContainer3/MarginContainer/RichTextLabel
 
+var levelManagerScene: PackedScene = load("res://Scenes/LevelManagerScene.tscn")
 var levelPS: PackedScene
 
 func clearDetails():
@@ -19,5 +20,6 @@ func initializeDetails(levelNode: LevelNode):
 	levelDetailsLabel.text = "[center][b]" + level.levelDetails
 
 func _on_button_button_down() -> void:
-	get_tree().change_scene_to_packed(levelPS)
+	Globals.chosenLevel = levelPS
+	get_tree().change_scene_to_packed.call_deferred(levelManagerScene)
 	pass # Replace with function body.

@@ -1,0 +1,189 @@
+[gd_scene load_steps=27 format=3 uid="uid://i17yiwonwkf6"]
+
+[ext_resource type="Script" uid="uid://bdxqc6nk2fff5" path="res://LevelManager.gd" id="1_jjly0"]
+[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_m4oe8"]
+[ext_resource type="PackedScene" uid="uid://rvwukrnr84pa" path="res://Scenes/NewCompiler.tscn" id="3_d63to"]
+[ext_resource type="PackedScene" uid="uid://fb4wwjymp06y" path="res://CompletionPanel.tscn" id="4_101j1"]
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="4_awb1o"]
+[ext_resource type="PackedScene" uid="uid://dave4qee0g1wv" path="res://Scenes/Robot.tscn" id="4_ivtwx"]
+[ext_resource type="Texture2D" uid="uid://dt8271q43yfon" path="res://PlayButton.png" id="4_qoxud"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="5_de4aw"]
+[ext_resource type="Script" uid="uid://dyb6efj4jdqnx" path="res://ScriptRunnerTemp.gd" id="5_ivtwx"]
+[ext_resource type="PackedScene" uid="uid://b2hxfvbfqiug0" path="res://FailedPanel.tscn" id="5_phb7r"]
+[ext_resource type="Resource" uid="uid://c5shcvvv0bqfa" path="res://Resources/Commands/RotateCW.tres" id="6_r5755"]
+[ext_resource type="Resource" uid="uid://dl5a3nl434nr3" path="res://Resources/Commands/RotateCCW.tres" id="7_jnctf"]
+[ext_resource type="Resource" uid="uid://bog2s6hpltrt5" path="res://Resources/Commands/PickUp.tres" id="8_epnn5"]
+[ext_resource type="Resource" uid="uid://cib0tuguk8x5d" path="res://Resources/Commands/DropOff.tres" id="9_fulfl"]
+[ext_resource type="Resource" uid="uid://cohewr5umc31g" path="res://Resources/Commands/Flip.tres" id="10_758xg"]
+[ext_resource type="Resource" uid="uid://b41wh2m4bgq77" path="res://Resources/Commands/GoTo.tres" id="11_etscu"]
+[ext_resource type="Resource" uid="uid://baytmo55r73s0" path="res://Resources/Commands/If.tres" id="12_de4aw"]
+[ext_resource type="Resource" uid="uid://dqixrqlu537aw" path="res://Resources/Commands/Subtract.tres" id="13_ravoc"]
+[ext_resource type="Resource" uid="uid://3p8qb8j8lw3l" path="res://Resources/Commands/Add.tres" id="14_swkn6"]
+[ext_resource type="Script" uid="uid://ksr3kie1in4f" path="res://Scripts/Compiler/CodeBox.gd" id="17_epnn5"]
+[ext_resource type="Script" uid="uid://ccacne14jbqe0" path="res://Scripts/Debugger.gd" id="17_fulfl"]
+[ext_resource type="PackedScene" uid="uid://ypta7mtqc0s2" path="res://Scenes/CompilerRow.tscn" id="18_fulfl"]
+[ext_resource type="PackedScene" uid="uid://dgsugmpgbj3kb" path="res://Resources/Commands/VariableBox.tscn" id="18_r5755"]
+[ext_resource type="PackedScene" uid="uid://bcb2nkc7cm4lg" path="res://Scenes/VarBoxEditor.tscn" id="20_758xg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d63to"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_101j1"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="MainScene" type="Node2D" node_paths=PackedStringArray("activeLevelNode") groups=["LevelManager"]]
+script = ExtResource("1_jjly0")
+activeLevelNode = NodePath("ActiveLevel")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_right = 2177.0
+offset_bottom = 1222.0
+texture = ExtResource("2_m4oe8")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Compiler" parent="CanvasLayer" instance=ExtResource("3_d63to")]
+availableCommands = Array[ExtResource("4_awb1o")]([ExtResource("5_de4aw"), ExtResource("6_r5755"), ExtResource("7_jnctf"), ExtResource("8_epnn5"), ExtResource("9_fulfl"), ExtResource("10_758xg"), ExtResource("11_etscu"), ExtResource("12_de4aw"), ExtResource("13_ravoc"), ExtResource("14_swkn6")])
+
+[node name="CompletionPanel" parent="CanvasLayer" instance=ExtResource("4_101j1")]
+
+[node name="FailedPanel" parent="CanvasLayer" instance=ExtResource("5_phb7r")]
+
+[node name="Control" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -145.0
+offset_right = 160.0
+offset_bottom = -1.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_d63to")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_101j1")
+
+[node name="Button" type="TextureButton" parent="CanvasLayer/Control/MarginContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("4_qoxud")
+stretch_mode = 0
+script = ExtResource("5_ivtwx")
+metadata/_edit_use_anchors_ = true
+
+[node name="Debugger" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_bottom = 1028.0
+grow_horizontal = 0
+script = ExtResource("17_fulfl")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Debugger"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="CommandBox" type="VBoxContainer" parent="CanvasLayer/Debugger/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("17_epnn5")
+
+[node name="CompilerRow" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow2" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow3" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow4" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow5" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow6" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow7" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow8" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow9" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow10" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow11" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow12" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow13" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow14" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow15" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow16" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow17" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow18" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow19" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow20" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow21" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="CompilerRow22" parent="CanvasLayer/Debugger/MarginContainer/CommandBox" instance=ExtResource("18_fulfl")]
+layout_mode = 2
+
+[node name="VarBoxEditor" parent="CanvasLayer" instance=ExtResource("20_758xg")]
+visible = false
+
+[node name="ActiveLevel" type="Node2D" parent="."]
+
+[node name="Robot" parent="." instance=ExtResource("4_ivtwx")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(544, 288)
+scale = Vector2(-334.4374, -334.4374)
+zoom = Vector2(2, 2)
+
+[node name="VariableBox" parent="." instance=ExtResource("18_r5755")]
+position = Vector2(544, 224)
+
+[connection signal="button_down" from="CanvasLayer/Control/MarginContainer2/Button" to="CanvasLayer/Control/MarginContainer2/Button" method="_on_button_down"]

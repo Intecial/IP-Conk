@@ -6,4 +6,5 @@
 script = ExtResource("1_wmqur")
 name = "Move"
 details = "Move: Move Robot one step towards where the robot is facing"
+useCounter = true
 metadata/_custom_type_script = "uid://7lk5rwte1oq3"

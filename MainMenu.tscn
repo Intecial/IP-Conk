@@ -85,14 +85,23 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_0mb7g")
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Play" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer"]
+[node name="New" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.03529412, 0, 0.2509804, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_x537a")
-text = "Play game"
+text = "New Game"
+
+[node name="Load" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.03529412, 0, 0.2509804, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_x537a")
+text = "Load Game"
 
 [node name="Options" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
@@ -113,5 +122,6 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_x537a")
 text = "Quit"
 
-[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer/Play" to="." method="_on_play_button_down"]
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer/New" to="." method="_on_play_button_down"]
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer/Load" to="." method="_on_load_button_down"]
 [connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_button_down"]
