@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvyuxs6udjcxa"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_opeoc"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Scenes/LevelObjects/Wall.tscn" id="2_sc5nn"]
+[ext_resource type="PackedScene" uid="uid://bnr7vvaqsdfa3" path="res://Scenes/LevelObjects/BoxChecker.tscn" id="3_akiyp"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="3_sc5nn"]
+[ext_resource type="PackedScene" uid="uid://rvuushfwe5cm" path="res://Scenes/LevelObjects/box.tscn" id="4_akiyp"]
+
+[node name="Level11" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_opeoc")
+levelName = "Level 11"
+levelDetails = "Difficulty: 4"
+robotSpawnPos = NodePath("RobotPos")
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(288, 288)
+
+[node name="BoxChecker" parent="." instance=ExtResource("3_akiyp")]
+position = Vector2(352, 288)
+
+[node name="BoxChecker2" parent="." instance=ExtResource("3_akiyp")]
+position = Vector2(480, 288)
+
+[node name="RobotChecker" parent="." instance=ExtResource("3_sc5nn")]
+position = Vector2(608, 288)
+
+[node name="Box" parent="." instance=ExtResource("4_akiyp")]
+position = Vector2(416, 288)
+
+[node name="Box2" parent="." instance=ExtResource("4_akiyp")]
+position = Vector2(544, 288)
+
+[node name="Wall" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(416, 352)
+
+[node name="Wall3" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(352, 352)
+
+[node name="Wall4" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(544, 352)
+
+[node name="Wall5" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(608, 352)
+
+[node name="Wall2" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(480, 352)
+
+[node name="Wall6" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(416, 224)
+
+[node name="Wall7" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(352, 224)
+
+[node name="Wall11" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(288, 352)
+
+[node name="Wall12" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(288, 224)
+
+[node name="Wall13" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(672, 352)
+
+[node name="Wall15" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(672, 288)
+
+[node name="Wall16" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(224, 288)
+
+[node name="Wall17" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(224, 352)
+
+[node name="Wall18" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(224, 224)
+
+[node name="Wall14" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(608, 224)
+
+[node name="Wall8" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(544, 224)
+
+[node name="Wall9" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(672, 224)
+
+[node name="Wall10" parent="." instance=ExtResource("2_sc5nn")]
+position = Vector2(480, 224)

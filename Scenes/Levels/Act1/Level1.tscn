@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqrvykv5hqtox"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_5py54"]
+[ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="5_5py54"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="6_1bjei"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="9_5py54"]
+
+[node name="Level1" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_5py54")
+levelName = "Level 1"
+levelDetails = "Difficulty: 1"
+robotSpawnPos = NodePath("RobotPos")
+levelCommands = Array[ExtResource("5_5py54")]([ExtResource("6_1bjei")])
+
+[node name="RobotChecker" parent="." instance=ExtResource("9_5py54")]
+position = Vector2(544, 224)
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(544, 352)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Control" type="PanelContainer" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/Control/MarginContainer/VBoxContainer"]
+layout_mode = 2

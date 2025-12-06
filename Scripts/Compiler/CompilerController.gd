@@ -17,6 +17,7 @@ func _ready() -> void:
 	initializeAvailableCommands()
 		
 func initializeAvailableCommands():
+	commandChoices.clearChildren()
 	for availCommand in availableCommands:
 		_createCommandChoice(availCommand)
 		

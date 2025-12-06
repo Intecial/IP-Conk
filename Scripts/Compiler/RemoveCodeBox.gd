@@ -13,3 +13,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var commandToRemove : Command = data as Command
 	removeCommandAt.emit(commandToRemove.order)
 	data.queue_free()
+
+func clearChildren():
+	for child in get_children():
+		child.queue_free()

@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmsy1hb2a5fum"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_0joq7"]
+[ext_resource type="Resource" uid="uid://ckk5kwdvtneb2" path="res://Resources/Commands/Move.tres" id="2_sham6"]
+[ext_resource type="Resource" uid="uid://b41wh2m4bgq77" path="res://Resources/Commands/GoTo.tres" id="3_n2305"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Scenes/LevelObjects/Wall.tscn" id="4_c5uui"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="5_br3xy"]
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_0joq7")
+robotSpawnPos = NodePath("RobotPos2")
+levelCommands = Array[Object]([ExtResource("2_sham6"), ExtResource("3_n2305")])
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="RobotPos2" type="Node2D" parent="."]
+position = Vector2(160, 288)
+
+[node name="Wall" parent="." instance=ExtResource("4_c5uui")]
+
+[node name="RobotChecker" parent="." instance=ExtResource("5_br3xy")]
+position = Vector2(864, 288)

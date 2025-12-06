@@ -19,10 +19,9 @@ func Enter():
 		tween = create_tween()
 		tween.tween_property(box, "global_position", dropLocation.global_position, 0.7)
 		tween.finished.connect(tweenEnded)
-		box.reparent((get_tree().get_first_node_in_group("LevelManager") as LevelManager).activeLevelNode)
+		box.reparent((get_tree().get_first_node_in_group("LevelManager") as LevelManager).activeLevelNode.get_child(0))
 
 func tweenEnded():
-	print("DropOff Tween Ended")
 	if objToDrop:
 		objToDrop.enableCollision()
 	Transition.emit(getStateName(), "Static")

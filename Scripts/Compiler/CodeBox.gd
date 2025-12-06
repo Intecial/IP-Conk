@@ -22,13 +22,14 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	return data is Command
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	_createCommand(data as Command)
+	var dupedCommand = _createCommand(data as Command, len(commandArray))
 
-func _createCommand(originalCommand: Command):
+func _createCommand(originalCommand: Command, order: int):
 	var dupedCommandScene = commandPackedScene.instantiate()
 	var dupedCommand : Command = dupedCommandScene as Command
 	
 	add_child(dupedCommandScene)
+	dupedCommand.order = order
 	dupedCommand.numberCounter.number = originalCommand.numberCounter.number
 	dupedCommand.ifElseCounter.number = originalCommand.ifElseCounter.number
 	
@@ -37,6 +38,7 @@ func _createCommand(originalCommand: Command):
 	
 	_reparentCommand(dupedCommandScene)
 	commandArray.append(dupedCommand)
+	return dupedCommand
 
 func _reparentCommand(commandScene: Control):
 	(childrenArr[len(commandArray)] as CompilerRow).reparentNodeToMe(commandScene)
@@ -53,7 +55,6 @@ func reorder():
 	for command in commandArray:
 		command.order = iteration
 		(childrenArr[iteration] as CompilerRow).reparentNodeToMe(command)
-#		Reorder the foking commands
 		iteration += 1
 
 func clearChildren():
@@ -64,7 +65,7 @@ func clearChildren():
 
 func robotToCompiler(robotCommandArray: Array[Command]):
 	for command in robotCommandArray:
-		_createCommand(command)
+		_createCommand(command, command.order)
 
 func setActiveChild(iteration: int):
 	deactivateAllRow()

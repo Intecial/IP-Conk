@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgx04cmx8xkg7"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_tlk70"]
+[ext_resource type="PackedScene" uid="uid://bwvtrcbqgosqn" path="res://Scenes/LevelObjects/PickUpWall.tscn" id="2_5mxy5"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Scenes/LevelObjects/Wall.tscn" id="3_ywunv"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="4_uclgm"]
+
+[node name="Level10" type="Node2D"]
+script = ExtResource("1_tlk70")
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(416, 288)
+
+[node name="PickUppableWall" parent="." instance=ExtResource("2_5mxy5")]
+position = Vector2(480, 288)
+
+[node name="PickUppableWall2" parent="." instance=ExtResource("2_5mxy5")]
+position = Vector2(544, 288)
+
+[node name="RobotChecker" parent="." instance=ExtResource("4_uclgm")]
+position = Vector2(608, 288)
+
+[node name="Wall" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(352, 288)
+
+[node name="Wall2" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(352, 352)
+
+[node name="Wall3" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(352, 224)
+
+[node name="Wall4" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(672, 288)
+
+[node name="Wall5" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(672, 352)
+
+[node name="Wall7" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(608, 352)
+
+[node name="Wall8" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(544, 352)
+
+[node name="Wall9" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(480, 352)
+
+[node name="Wall10" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(416, 352)
+
+[node name="Wall11" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(608, 224)
+
+[node name="Wall12" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(544, 224)
+
+[node name="Wall13" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(480, 224)
+
+[node name="Wall14" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(416, 224)
+
+[node name="Wall6" parent="." instance=ExtResource("3_ywunv")]
+position = Vector2(672, 224)

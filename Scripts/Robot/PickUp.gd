@@ -15,8 +15,10 @@ func Enter():
 		tween.tween_property(raycast.get_collider(), "position", Vector2.ZERO, 0.7)
 		tween.finished.connect(tweenEnded)
 		raycast.get_collider().reparent(boxLocation)
+	else:
+		await get_tree().create_timer(0.7).timeout
+		tweenEnded()
 
 func tweenEnded():
-	print("PickUp Tween Ended")
 	tween.finished.disconnect(tweenEnded)
 	Transition.emit(getStateName(), "Static")

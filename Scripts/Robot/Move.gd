@@ -12,7 +12,7 @@ func PhysicsUpdate(_delta):
 	var direction = target_pos - RobotStateMachineRef.RobotParent.global_position
 	var distance = direction.length()
 	if distance > 1:
-		var velocity = direction.normalized()  * 150 * _delta
+		var velocity = direction.normalized()  * 200 * _delta
 		RobotStateMachineRef.RobotParent.position += velocity
 	else:
 		tweenEnded()

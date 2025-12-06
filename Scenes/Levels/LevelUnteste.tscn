@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4vg5qsu6jeoq"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_kjcnq"]
+[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_03pkh"]
+[ext_resource type="PackedScene" uid="uid://dgsugmpgbj3kb" path="res://Scenes/LevelObjects/VariableBox.tscn" id="3_4w8db"]
+[ext_resource type="PackedScene" uid="uid://bnr7vvaqsdfa3" path="res://Scenes/LevelObjects/BoxChecker.tscn" id="4_qj5ni"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="5_p8hxe"]
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_kjcnq")
+robotSpawnPos = NodePath("RobotPos")
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -4096
+offset_right = 2177.0
+offset_bottom = 1222.0
+texture = ExtResource("2_03pkh")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(608, 288)
+
+[node name="VariableBox" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(672, 288)
+
+[node name="VariableBox2" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(736, 288)
+
+[node name="VariableBox3" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(800, 288)
+
+[node name="VariableBox4" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(864, 288)
+
+[node name="VariableBox5" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(928, 288)
+
+[node name="VariableBox6" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(992, 288)
+
+[node name="VariableBox7" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(992, 352)
+
+[node name="VariableBox8" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(992, 416)
+
+[node name="VariableBox9" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(992, 480)
+
+[node name="VariableBox10" parent="." instance=ExtResource("3_4w8db")]
+position = Vector2(992, 544)
+
+[node name="BoxChecker" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(672, 224)
+
+[node name="BoxChecker2" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(736, 224)
+
+[node name="BoxChecker3" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(800, 224)
+
+[node name="BoxChecker4" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(864, 224)
+
+[node name="BoxChecker5" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(928, 224)
+
+[node name="BoxChecker6" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(1056, 288)
+
+[node name="BoxChecker7" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(1056, 352)
+
+[node name="BoxChecker8" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(1056, 416)
+
+[node name="BoxChecker9" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(1056, 480)
+
+[node name="BoxChecker10" parent="." instance=ExtResource("4_qj5ni")]
+position = Vector2(1056, 544)
+
+[node name="RobotChecker" parent="." instance=ExtResource("5_p8hxe")]
+position = Vector2(992, 608)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://bypkd1na3pxaa"]
 
-[ext_resource type="Script" uid="uid://c551talxc3b5x" path="res://Resources/Commands/MainMenuController.gd" id="1_i26rj"]
+[ext_resource type="Script" uid="uid://c551talxc3b5x" path="res://Scripts/MainMenuController.gd" id="1_i26rj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ls8xh"]
 bg_color = Color(0.03529412, 0, 0.2509804, 1)

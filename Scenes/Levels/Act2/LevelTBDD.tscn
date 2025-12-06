@@ -1,0 +1,163 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmxv0kyxpg5kv"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_dsjvg"]
+[ext_resource type="PackedScene" uid="uid://dgsugmpgbj3kb" path="res://Scenes/LevelObjects/VariableBox.tscn" id="2_exa1c"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="3_jwm5r"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Scenes/LevelObjects/Wall.tscn" id="4_osgml"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_dsjvg")
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(384, 256)
+
+[node name="VariableBox" parent="." instance=ExtResource("2_exa1c")]
+position = Vector2(768, 256)
+information = 1
+
+[node name="VariableBox2" parent="." instance=ExtResource("2_exa1c")]
+position = Vector2(768, 576)
+information = 1
+
+[node name="VariableBox3" parent="." instance=ExtResource("2_exa1c")]
+position = Vector2(384, 576)
+information = 1
+
+[node name="RobotChecker" parent="." instance=ExtResource("3_jwm5r")]
+position = Vector2(384, 384)
+
+[node name="Wall" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(384, 320)
+
+[node name="Wall2" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 320)
+
+[node name="Wall3" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 384)
+
+[node name="Wall4" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 384)
+
+[node name="Wall5" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 320)
+
+[node name="Wall6" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 448)
+
+[node name="Wall7" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 512)
+
+[node name="Wall8" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(512, 512)
+
+[node name="Wall9" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(576, 512)
+
+[node name="Wall10" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(640, 512)
+
+[node name="Wall11" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 512)
+
+[node name="Wall12" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 448)
+
+[node name="Wall13" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 384)
+
+[node name="Wall32" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 640)
+
+[node name="Wall33" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 576)
+
+[node name="Wall34" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 512)
+
+[node name="Wall14" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 320)
+
+[node name="Wall28" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 448)
+
+[node name="Wall29" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 384)
+
+[node name="Wall30" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 320)
+
+[node name="Wall31" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 256)
+
+[node name="Wall15" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(576, 320)
+
+[node name="Wall17" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(512, 320)
+
+[node name="Wall18" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 256)
+
+[node name="Wall19" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 192)
+
+[node name="Wall20" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(384, 192)
+
+[node name="Wall16" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(640, 320)
+
+[node name="Wall21" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(512, 192)
+
+[node name="Wall22" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 192)
+
+[node name="Wall23" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(576, 192)
+
+[node name="Wall24" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(832, 192)
+
+[node name="Wall25" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 192)
+
+[node name="Wall26" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(640, 192)
+
+[node name="Wall27" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(768, 192)
+
+[node name="Wall35" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 448)
+
+[node name="Wall44" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 512)
+
+[node name="Wall45" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 576)
+
+[node name="Wall36" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(320, 640)
+
+[node name="Wall37" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(448, 640)
+
+[node name="Wall38" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(384, 640)
+
+[node name="Wall39" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(512, 640)
+
+[node name="Wall40" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(768, 640)
+
+[node name="Wall41" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(640, 640)
+
+[node name="Wall42" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(576, 640)
+
+[node name="Wall43" parent="." instance=ExtResource("4_osgml")]
+position = Vector2(704, 640)

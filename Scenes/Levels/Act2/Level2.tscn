@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://c8ov4i8oot5vo"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_o0yx0"]
+[ext_resource type="PackedScene" uid="uid://rvuushfwe5cm" path="res://Scenes/LevelObjects/box.tscn" id="2_1bnpc"]
+[ext_resource type="PackedScene" uid="uid://bnr7vvaqsdfa3" path="res://Scenes/LevelObjects/BoxChecker.tscn" id="3_nno2k"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="4_ecpx8"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_o0yx0")
+metadata/_custom_type_script = "uid://dgccfgstrurj1"
+
+[node name="RobotPos" type="Node2D" parent="."]
+position = Vector2(640, 576)
+
+[node name="Box" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 512)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="Box2" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 448)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="Box3" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 384)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="Box4" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 320)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="Box5" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 256)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="Box6" parent="." instance=ExtResource("2_1bnpc")]
+position = Vector2(640, 192)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 512)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker2" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 448)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker3" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 384)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker4" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 320)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker5" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 256)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="BoxChecker6" parent="." instance=ExtResource("3_nno2k")]
+position = Vector2(704, 192)
+color = Color(1, 1, 0.08235294, 1)
+
+[node name="RobotChecker" parent="." instance=ExtResource("4_ecpx8")]
+position = Vector2(640, 128)

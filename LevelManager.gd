@@ -5,8 +5,9 @@ signal levelFailed()
 signal levelComplete(steps: int)
 @export var activeLevelNode: Node2D
 @onready var runButton: RunButton = $CanvasLayer/Control/MarginContainer2/Button
-
-var currentLevel: PackedScene = preload("res://Resources/Commands/Playground.tscn")
+@onready var compiler: CompilerController = $CanvasLayer/Compiler
+var currentLevel: PackedScene = preload("res://Scenes/Levels/Level13.tscn")
+#preload("res://Resources/Commands/Playground.tscn")
 var runningLevel: Level
 var totalRobots = 0
 var completedRobotCounter = 0
@@ -15,7 +16,7 @@ func reloadLevel():
 	runButton.disabled = false
 	_runCurrentLevel()
 	_loadRobots()
-
+	
 func _loadRobots():
 	var robotNodes = get_tree().get_nodes_in_group("Robot")
 	totalRobots = len(robotNodes)
@@ -34,6 +35,8 @@ func _runCurrentLevel():
 	var scene = currentLevel.instantiate()
 	activeLevelNode.add_child(scene)
 	runningLevel = scene as Level
+	compiler.availableCommands = runningLevel.levelCommands
+	compiler.initializeAvailableCommands()
 
 func _ready() -> void:
 	_runCurrentLevel()

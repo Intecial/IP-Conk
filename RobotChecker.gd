@@ -13,3 +13,9 @@ func checkRobot():
 		if i is Robot:
 			return true
 	return false
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area is Robot:
+		var rob = area as Robot
+		rob.forceComplete()

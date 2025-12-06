@@ -4,7 +4,7 @@ class_name Level
 @export var levelName: String
 @export var levelDetails: String
 @export var robotSpawnPos : Node2D
-
+@export var levelCommands: Array[CommandResource] = Globals.defaultCommands
 #signal levelFailed()
 #signal levelComplete(steps: int)
 #

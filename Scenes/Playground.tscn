@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8shpp1mgnnej"]
+
+[ext_resource type="Script" uid="uid://dgccfgstrurj1" path="res://Level.gd" id="1_xrcs2"]
+[ext_resource type="PackedScene" uid="uid://b6fptxkebja5" path="res://Scenes/LevelObjects/Wall.tscn" id="2_eqbnc"]
+[ext_resource type="PackedScene" uid="uid://b7r43e6k1fotr" path="res://Scenes/LevelObjects/RobotChecker.tscn" id="3_a4k3g"]
+
+[node name="LevelX" type="Node2D" node_paths=PackedStringArray("robotSpawnPos")]
+script = ExtResource("1_xrcs2")
+robotSpawnPos = NodePath("RobotPos2")
+
+[node name="RobotPos2" type="Node2D" parent="."]
+position = Vector2(160, 288)
+
+[node name="Wall" parent="." instance=ExtResource("2_eqbnc")]
+
+[node name="RobotChecker" parent="." instance=ExtResource("3_a4k3g")]
+position = Vector2(864, 288)

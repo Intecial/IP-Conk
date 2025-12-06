@@ -1,7 +1,7 @@
-[gd_scene load_steps=27 format=3 uid="uid://i17yiwonwkf6"]
+[gd_scene load_steps=26 format=3 uid="uid://i17yiwonwkf6"]
 
 [ext_resource type="Script" uid="uid://bdxqc6nk2fff5" path="res://LevelManager.gd" id="1_jjly0"]
-[ext_resource type="Texture2D" uid="uid://bwvxqp3sq72hf" path="res://bgimg.png" id="2_m4oe8"]
+[ext_resource type="Texture2D" uid="uid://dsg6cviainijg" path="res://Assets/Floors.png" id="2_swkn6"]
 [ext_resource type="PackedScene" uid="uid://rvwukrnr84pa" path="res://Scenes/NewCompiler.tscn" id="3_d63to"]
 [ext_resource type="PackedScene" uid="uid://fb4wwjymp06y" path="res://CompletionPanel.tscn" id="4_101j1"]
 [ext_resource type="Script" uid="uid://7lk5rwte1oq3" path="res://Resources/CommandResource.gd" id="4_awb1o"]
@@ -22,7 +22,6 @@
 [ext_resource type="Script" uid="uid://ksr3kie1in4f" path="res://Scripts/Compiler/CodeBox.gd" id="17_epnn5"]
 [ext_resource type="Script" uid="uid://ccacne14jbqe0" path="res://Scripts/Debugger.gd" id="17_fulfl"]
 [ext_resource type="PackedScene" uid="uid://ypta7mtqc0s2" path="res://Scenes/CompilerRow.tscn" id="18_fulfl"]
-[ext_resource type="PackedScene" uid="uid://dgsugmpgbj3kb" path="res://Resources/Commands/VariableBox.tscn" id="18_r5755"]
 [ext_resource type="PackedScene" uid="uid://bcb2nkc7cm4lg" path="res://Scenes/VarBoxEditor.tscn" id="20_758xg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d63to"]
@@ -42,7 +41,7 @@ activeLevelNode = NodePath("ActiveLevel")
 z_index = -4096
 offset_right = 2177.0
 offset_bottom = 1222.0
-texture = ExtResource("2_m4oe8")
+texture = ExtResource("2_swkn6")
 stretch_mode = 1
 metadata/_edit_use_anchors_ = true
 
@@ -175,15 +174,14 @@ layout_mode = 2
 visible = false
 
 [node name="ActiveLevel" type="Node2D" parent="."]
+position = Vector2(-32, -32)
 
 [node name="Robot" parent="." instance=ExtResource("4_ivtwx")]
+rotation = 1.5707964
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(544, 288)
+position = Vector2(608, 323)
 scale = Vector2(-334.4374, -334.4374)
 zoom = Vector2(2, 2)
-
-[node name="VariableBox" parent="." instance=ExtResource("18_r5755")]
-position = Vector2(544, 224)
 
 [connection signal="button_down" from="CanvasLayer/Control/MarginContainer2/Button" to="CanvasLayer/Control/MarginContainer2/Button" method="_on_button_down"]

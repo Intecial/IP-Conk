@@ -1,13 +1,13 @@
-extends PickUpObj
+extends Box
 class_name VariableBox
 
-var information: int = 0
+@export var information: int = 0
 @onready var infoLabel: RichTextLabel = $MarginContainer/RichTextLabel
 signal showEditor(box: VariableBox)
 
 
 func _ready():
-	setInformation(1)
+	setInformation(information)
 
 func setInformation(num: int):
 	information = num

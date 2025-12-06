@@ -14,6 +14,9 @@ var iteration = 0
 var direction : Vector2 = Vector2.UP
 var currentCommand = null
 
+func forceComplete():
+	iteration = len(commandIArray)
+
 func runCommand():
 	toggleTracker.emit(self)
 	var currentState = stateMachine.current_state as RobotState
